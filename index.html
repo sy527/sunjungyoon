@@ -7,514 +7,225 @@
 <meta name="description" content="SunJung Yoon, Ph.D. Candidate in Health Services Research at the University of Maryland, College Park.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:#f7f5f0;        /* warm paper */
-    --surface:#ffffff;
-    --ink:#16202c;       /* headings */
-    --text:#2c3440;      /* body text */
-    --muted:#4f5866;     /* secondary text, still >7:1 on bg */
-    --accent:#1d4e6e;    /* deep blue */
-    --accent-soft:#e3ecf2;
-    --rule:#d8d3c8;
+    --text:#222;
+    --muted:#5a5a5a;
+    --accent:#1f3a5f;
+    --rule:#dcdcdc;
   }
-  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font-family:"Karla",sans-serif; font-weight:400; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; }
-  a { color:var(--accent); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { background:#fff; color:var(--text); font-family:"Source Serif 4",Georgia,serif; font-size:17px; line-height:1.6; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
 
-  /* HEADER + TABS */
-  header { position:sticky; top:0; z-index:100; background:rgba(247,245,240,0.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule); }
-  .header-inner { max-width:960px; margin:0 auto; padding:0 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:68px; }
-  .site-name { font-family:"Cormorant Garamond",serif; font-size:1.4rem; font-weight:700; color:var(--ink); text-decoration:none; white-space:nowrap; }
-  header nav { min-width:0; }
-  .tabs { display:flex; gap:4px; list-style:none; overflow-x:auto; scrollbar-width:none; }
-  .tabs::-webkit-scrollbar { display:none; }
-  .tabs a { display:block; padding:8px 14px; border-radius:6px; text-decoration:none; font-size:0.86rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap; transition:background 0.15s,color 0.15s; }
-  .tabs a:hover { color:var(--ink); background:var(--accent-soft); }
-  .tabs a[aria-selected="true"] { color:#fff; background:var(--accent); }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--rule); }
+  .bar { max-width:880px; margin:0 auto; padding:14px 24px; display:flex; align-items:baseline; justify-content:space-between; gap:24px; }
+  .bar .name { font-size:1.2rem; font-weight:600; color:var(--text); }
+  .bar nav { display:flex; gap:22px; flex-wrap:wrap; font-family:"Source Sans 3",Arial,sans-serif; font-size:0.95rem; }
+  .bar nav a { color:var(--muted); }
+  .bar nav a:hover { color:var(--accent); text-decoration:none; }
 
-  /* PANELS */
-  main { max-width:960px; margin:0 auto; padding:56px 32px 80px; }
-  .panel { animation:fadeIn 0.35s ease; }
-  .js .panel[hidden] { display:none; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-  .panel-title { font-family:"Cormorant Garamond",serif; font-size:2.5rem; font-weight:600; color:var(--ink); line-height:1.1; padding-bottom:16px; margin-bottom:40px; border-bottom:2px solid var(--ink); }
+  main { max-width:880px; margin:0 auto; padding:48px 24px 64px; }
+  section { margin-bottom:56px; }
+  h2 { font-size:1.45rem; font-weight:600; border-bottom:1px solid var(--rule); padding-bottom:6px; margin-bottom:20px; }
+  h3 { font-family:"Source Sans 3",Arial,sans-serif; font-size:0.95rem; font-weight:600; color:var(--accent); margin:28px 0 10px; }
+  h3:first-of-type { margin-top:0; }
 
-  /* ABOUT */
-  .about { display:flex; gap:48px; align-items:flex-start; }
-  .about-photo img { width:200px; height:auto; display:block; border-radius:8px; }
-  .about-text { flex:1; min-width:0; }
-  .eyebrow { font-size:0.82rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
-  .about-name { font-family:"Cormorant Garamond",serif; font-size:clamp(2.6rem,6vw,3.8rem); font-weight:700; color:var(--ink); line-height:1.05; margin-bottom:8px; }
-  .about-affil { font-size:1rem; color:var(--muted); margin-bottom:24px; }
-  .about-bio { max-width:600px; margin-bottom:28px; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:6px; font-size:0.88rem; font-weight:600; text-decoration:none; transition:background 0.15s,color 0.15s,border-color 0.15s; }
-  .btn-primary { background:var(--accent); color:#fff; border:1px solid var(--accent); }
-  .btn-primary:hover { background:#163d57; }
-  .btn-outline { background:var(--surface); color:var(--ink); border:1px solid #b9b3a6; }
-  .btn-outline:hover { border-color:var(--ink); }
-  .interests { margin-top:48px; padding-top:28px; border-top:1px solid var(--rule); }
-  .interests h3 { font-size:0.82rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink); margin-bottom:14px; }
-  .tags { display:flex; gap:10px; flex-wrap:wrap; }
-  .tag { font-size:0.88rem; color:var(--accent); background:var(--accent-soft); padding:5px 14px; border-radius:100px; font-weight:500; }
+  /* intro */
+  .intro { display:flex; gap:40px; align-items:flex-start; }
+  .intro > div, .rows li > div { min-width:0; overflow-wrap:break-word; }
+  .intro img { width:190px; height:auto; flex-shrink:0; }
+  .intro h1 { font-size:2.2rem; font-weight:600; line-height:1.15; margin-bottom:6px; }
+  .intro .title { color:var(--muted); margin-bottom:18px; }
+  .intro p + p { margin-top:12px; }
+  .contact { margin-top:18px; font-family:"Source Sans 3",Arial,sans-serif; font-size:0.98rem; }
+  .contact a + a::before { content:"·"; color:var(--muted); margin:0 10px; display:inline-block; }
 
-  /* LIST GROUPS (CV, research, etc.) */
-  .group { margin-bottom:48px; }
-  .group-title { font-size:0.86rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
-  .item { display:grid; grid-template-columns:150px 1fr; gap:4px 28px; padding:16px 0; border-bottom:1px solid var(--rule); }
-  .item:last-child { border-bottom:none; }
-  .year { font-size:0.92rem; font-weight:600; color:var(--muted); }
-  .role { font-weight:600; color:var(--ink); }
-  .where { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.12rem; font-weight:500; color:var(--text); }
-  .note { font-size:0.9rem; color:var(--muted); }
-  .plain-list { list-style:none; }
-  .plain-list li { padding:10px 0; border-bottom:1px solid var(--rule); }
-  .plain-list li:last-child { border-bottom:none; }
+  /* citation lists */
+  .cites { list-style:none; }
+  .cites li { margin-bottom:14px; padding-left:1.4em; text-indent:-1.4em; }
+  .cites .doi { font-family:"Source Sans 3",Arial,sans-serif; font-size:0.9rem; margin-left:4px; }
+  .footnote { font-size:0.92rem; color:var(--muted); }
 
-  /* PAPERS */
-  .paper { padding:22px 0; border-bottom:1px solid var(--rule); }
-  .paper:last-child { border-bottom:none; }
-  .paper-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; font-size:0.86rem; font-weight:600; color:var(--muted); }
-  .badge { font-size:0.74rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:2px 8px; border-radius:4px; background:var(--accent-soft); color:var(--accent); }
-  .paper-title { font-family:"Cormorant Garamond",serif; font-size:1.32rem; font-weight:600; line-height:1.3; color:var(--ink); margin-bottom:4px; }
-  .paper-authors { color:var(--muted); }
-  .paper-authors b { color:var(--ink); font-weight:600; }
-  .paper-link { display:inline-block; margin-top:6px; font-size:0.88rem; font-weight:600; text-decoration:none; }
-  .paper-link:hover { text-decoration:underline; }
+  /* dated rows */
+  .rows { list-style:none; }
+  .rows li { display:flex; justify-content:space-between; gap:24px; margin-bottom:12px; }
+  .rows .date { flex-shrink:0; color:var(--muted); text-align:right; white-space:nowrap; }
+  .rows .sub { display:block; color:var(--muted); }
 
-  .cv-download { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 24px; margin-bottom:48px; background:var(--surface); border:1px solid var(--rule); border-radius:8px; }
-  .cv-download p { color:var(--muted); }
-
-  /* FOOTER */
   footer { border-top:1px solid var(--rule); }
-  .footer-inner { max-width:960px; margin:0 auto; padding:28px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.9rem; color:var(--muted); }
+  footer p { max-width:880px; margin:0 auto; padding:20px 24px; font-size:0.9rem; color:var(--muted); }
 
-  @media (max-width:720px) {
+  @media (max-width:640px) {
     body { font-size:16px; }
-    .header-inner { flex-direction:column; align-items:stretch; gap:6px; padding:12px 16px 10px; }
-    .tabs { flex-wrap:wrap; }
-    .tabs a { padding:6px 10px; font-size:0.8rem; }
-    main { padding:36px 16px 60px; }
-    .about { flex-direction:column; gap:24px; }
-    .about-photo img { width:160px; }
-    .item { grid-template-columns:1fr; }
-    .panel-title { font-size:2.1rem; margin-bottom:28px; }
-    .footer-inner { padding:24px 16px; }
+    .bar { flex-direction:column; gap:6px; }
+    .bar nav { gap:14px; }
+    .intro { flex-direction:column; gap:20px; }
+    .intro img { width:150px; }
+    .rows li { flex-direction:column; gap:0; }
+    .rows .date { text-align:left; }
   }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add("js");</script>
 
 <header>
-  <div class="header-inner">
-    <a href="#about" class="site-name" data-tab="about">SunJung Yoon</a>
-    <nav aria-label="Sections">
-      <ul class="tabs" role="tablist">
-        <li><a href="#about" role="tab" data-tab="about">About</a></li>
-        <li><a href="#research" role="tab" data-tab="research">Research</a></li>
-        <li><a href="#presentations" role="tab" data-tab="presentations">Presentations</a></li>
-        <li><a href="#teaching" role="tab" data-tab="teaching">Teaching</a></li>
-        <li><a href="#cv" role="tab" data-tab="cv">CV</a></li>
-      </ul>
+  <div class="bar">
+    <a href="#top" class="name">SunJung Yoon</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#presentations">Presentations</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#cv">CV</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-<!-- ABOUT -->
-<section id="about" class="panel" role="tabpanel">
-  <div class="about">
-    <div class="about-photo"><img src="assets/photo.jpg" alt="Portrait of SunJung Yoon"></div>
-    <div class="about-text">
-      <p class="eyebrow">Ph.D. Candidate · Health Services Research</p>
-      <h1 class="about-name">SunJung Yoon, MS</h1>
-      <p class="about-affil">Department of Health Policy &amp; Management · University of Maryland, College Park · Expected May 2027</p>
-      <p class="about-bio">
-        I study how payment structures, policy design, and institutional incentives shape
-        physician behavior and patient outcomes — with a particular focus on the opioid
-        epidemic, substance use disorder, and substance use screening in clinical settings.
-        My work sits at the intersection of health economics and health policy, using large
-        administrative datasets to understand the forces that drive prescribing behavior
-        and access to care. I am also broadly interested in mental health policy, health
-        disparities, and the economics of addiction.
-      </p>
-      <div class="btns">
-        <a href="#research" class="btn btn-primary" data-tab="research">Research</a>
-        <a href="#cv" class="btn btn-outline" data-tab="cv">CV</a>
-        <a href="mailto:sy527@umd.edu" class="btn btn-outline">sy527@umd.edu</a>
-      </div>
-    </div>
-  </div>
-  <div class="interests">
-    <h3>Research Interests</h3>
-    <div class="tags">
-      <span class="tag">Opioid Epidemic</span>
-      <span class="tag">Physician Behavior</span>
-      <span class="tag">Substance Use Disorder</span>
-      <span class="tag">Health Economics</span>
-      <span class="tag">Payment Policy</span>
-      <span class="tag">Mental Health</span>
-      <span class="tag">Health Disparities</span>
+<section class="intro">
+  <img src="assets/photo.jpg" alt="SunJung Yoon">
+  <div>
+    <h1>SunJung Yoon</h1>
+    <p class="title">Ph.D. Candidate, Health Services Research<br>Department of Health Policy and Management<br>University of Maryland, College Park</p>
+    <p>I study how payment structures, policy design, and institutional incentives shape physician behavior and patient outcomes. Much of my work concerns the opioid epidemic, substance use disorders, and alcohol screening in clinical settings. I use health economics methods and large administrative datasets to examine prescribing behavior and access to care. I also work on mental health policy and health disparities.</p>
+    <p>I expect to complete my Ph.D. in May 2027.</p>
+    <div class="contact">
+      <a href="mailto:sy527@umd.edu">sy527@umd.edu</a><a href="assets/SunJung_Yoon_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
   </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="research" class="panel" role="tabpanel">
-  <h2 class="panel-title">Research</h2>
+<section id="research">
+  <h2>Research</h2>
 
-  <div class="group">
-    <h3 class="group-title">Peer-Reviewed Publications</h3>
+  <h3>Peer-Reviewed Publications</h3>
+  <ol class="cites">
+    <li>Phillips A, <b>Yoon S</b>, Vandenbroeck A, Allen NB, White Whilby K, Chen J. Alcohol screening, counseling, and medication treatment among older adults with heart failure: A missed opportunity. <i>Journal of Studies on Alcohol and Drugs</i>. 2026. <a class="doi" href="https://doi.org/10.15288/jsad.26-00195" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Phillips A, <b>Yoon S</b>. Do payment methods incentivize screening for unhealthy alcohol use in ambulatory care settings? Evidence from the US National Ambulatory Medical Care Survey. <i>Journal of Behavioral Health Services &amp; Research</i>. 2025. <a class="doi" href="https://doi.org/10.1007/s11414-025-09965-z" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Spencer MRT, <b>Yoon S</b>, Lee Y, Bustamante AV, Chen J. Healthcare and telehealth use among U.S. immigrants during the COVID-19 pandemic. <i>Frontiers in Public Health</i>. 2024;12:1422343. <a class="doi" href="https://doi.org/10.3389/fpubh.2024.1422343" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Maguire TK, <b>Yoon S</b>, Chen J. Collaborating for COVID-19: Hospital health information exchange and public health partnership. <i>Telemedicine and e-Health</i>. 2024;30(1):108–117. <a class="doi" href="https://doi.org/10.1089/tmj.2023.0056" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Arnold JD, <b>Yoon S</b>, Shah N, et al. Characteristics and complications of anogenital infantile hemangiomas: A multicenter retrospective analysis. <i>Journal of the American Academy of Dermatology</i>. 2023;89(5):1015–1021. <a class="doi" href="https://doi.org/10.1016/j.jaad.2023.06.049" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Arnold JD, <b>Yoon S</b>, Friedman AJ. Disparities in the utilization of dermatologists for primary cicatricial alopecias. <i>Journal of Drugs in Dermatology</i>. 2020;19(7):784–785.</li>
+    <li>Arnold JD<sup>†</sup>, <b>Yoon S</b><sup>†</sup>, Kirkorian AY. The national burden of inpatient dermatology in adults. <i>Journal of the American Academy of Dermatology</i>. 2019;80(2):425–432. <a class="doi" href="https://doi.org/10.1016/j.jaad.2018.06.070" target="_blank" rel="noopener">[DOI]</a></li>
+    <li>Arnold JD, <b>Yoon S</b>, Kirkorian AY. Inpatient burden of pediatric dermatology in the United States. <i>Pediatric Dermatology</i>. 2018;35(5):602–606. <a class="doi" href="https://doi.org/10.1111/pde.13549" target="_blank" rel="noopener">[DOI]</a></li>
+  </ol>
+  <p class="footnote"><sup>†</sup>Co-first authors.</p>
 
-    <div class="paper">
-      <div class="paper-meta"><span>J. Studies on Alcohol and Drugs · 2026</span></div>
-      <p class="paper-title">Alcohol Screening, Counseling, and Medication Treatment Among Older Adults with Heart Failure: A Missed Opportunity</p>
-      <p class="paper-authors">Phillips A, <b>Yoon S</b>, Vandenbroeck A, Allen NB, White Whilby K, Chen J.</p>
-      <a class="paper-link" href="https://doi.org/10.15288/jsad.26-00195" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
+  <h3>Manuscripts Under Review</h3>
+  <ol class="cites">
+    <li>Kleykamp B, Avila J, <b>Yoon S</b>, et al. Tobacco smoking and alcohol use trends among adults aged 50 and older: Evidence from the Health and Retirement Study. Under review at <i>Addictive Behaviors</i>.</li>
+    <li>Phillips AZ, Vandenbroeck A, <b>Yoon S</b>, White Whilby K, Chen J. Alcohol use and acute care utilization among older adults with heart failure: An overlap weighting approach. Under review.</li>
+  </ol>
 
-    <div class="paper">
-      <div class="paper-meta"><span>J. Behavioral Health Services &amp; Research · 2025</span></div>
-      <p class="paper-title">Do Payment Methods Incentivize Screening for Unhealthy Alcohol Use in Ambulatory Care Settings?</p>
-      <p class="paper-authors">Phillips A, <b>Yoon S</b>.</p>
-      <a class="paper-link" href="https://doi.org/10.1007/s11414-025-09965-z" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
+  <h3>Working Papers</h3>
+  <ol class="cites">
+    <li><b>Yoon S</b>, Phillips A, Steuart S, Boudreaux M. Do prescription drug monitoring program mandates reduce opioid drug purchasing by veterinarians and drug overdose deaths?</li>
+    <li><b>Yoon S</b>, Boudreaux M, Phillips A. Associations between pharmaceutical company lobbying and physicians’ Schedule II drug purchasing behavior.</li>
+    <li>Boudreaux M, <b>Yoon S</b>, Ellicott E. Recent anomalies in HMS smoke plume detection and implications for public health.</li>
+    <li>Steuart S, Cliffe A, Peterson L, <b>Yoon S</b>, et al. Evaluating the impact of Medicaid 1115 waivers in TAF data.</li>
+    <li>Cliffe A, Steuart S, Peterson L, <b>Yoon S</b>, et al. Variation in services and medications authorized by 1115 Medicaid SUD IMD waivers.</li>
+    <li>Vandenbroeck A, <b>Yoon S</b>, Chen J, et al. Associations between alcohol use and heart failure self-care behaviors among older adults.</li>
+  </ol>
 
-    <div class="paper">
-      <div class="paper-meta"><span>Frontiers in Public Health · 2024</span></div>
-      <p class="paper-title">Healthcare and Telehealth Use Among U.S. Immigrants During the COVID-19 Pandemic</p>
-      <p class="paper-authors">Spencer MRT, <b>Yoon S</b>, Lee Y, Bustamante AV, Chen J.</p>
-      <a class="paper-link" href="https://doi.org/10.3389/fpubh.2024.1422343" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Telemedicine and e-Health · 2024</span></div>
-      <p class="paper-title">Collaborating for COVID-19: Hospital Health Information Exchange and Public Health Partnership</p>
-      <p class="paper-authors">Maguire TK, <b>Yoon S</b>, Chen J.</p>
-      <a class="paper-link" href="https://doi.org/10.1089/tmj.2023.0056" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>J. American Academy of Dermatology · 2023</span></div>
-      <p class="paper-title">Characteristics and Complications of Anogenital Infantile Hemangiomas: A Multicenter Retrospective Analysis</p>
-      <p class="paper-authors">Arnold JD, <b>Yoon S</b>, Shah N, et al.</p>
-      <a class="paper-link" href="https://doi.org/10.1016/j.jaad.2023.06.049" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Journal of Drugs in Dermatology · 2020</span></div>
-      <p class="paper-title">Disparities in the Utilization of Dermatologists for Primary Cicatricial Alopecias</p>
-      <p class="paper-authors">Arnold JD, <b>Yoon S</b>, Friedman AJ.</p>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>J. American Academy of Dermatology · 2019</span></div>
-      <p class="paper-title">The National Burden of Inpatient Dermatology in Adults</p>
-      <p class="paper-authors">Arnold JD†, <b>Yoon S</b>†, Kirkorian AY. <span class="note">†Co-first authors</span></p>
-      <a class="paper-link" href="https://doi.org/10.1016/j.jaad.2018.06.070" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Pediatric Dermatology · 2018</span></div>
-      <p class="paper-title">Inpatient Burden of Pediatric Dermatology in the United States</p>
-      <p class="paper-authors">Arnold JD, <b>Yoon S</b>, Kirkorian AY.</p>
-      <a class="paper-link" href="https://doi.org/10.1111/pde.13549" target="_blank" rel="noopener">DOI ↗</a>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3 class="group-title">Manuscripts Under Review</h3>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Under review · Addictive Behaviors</span></div>
-      <p class="paper-title">Tobacco Smoking and Alcohol Use Trends Among Adults Aged 50 and Older: Evidence from the Health and Retirement Study</p>
-      <p class="paper-authors">Kleykamp B, Avila J, <b>Yoon S</b>, et al.</p>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Under review</span></div>
-      <p class="paper-title">Alcohol Use and Acute Care Utilization Among Older Adults with Heart Failure: An Overlap Weighting Approach</p>
-      <p class="paper-authors">Phillips AZ, Vandenbroeck A, <b>Yoon S</b>, White Whilby K, Chen J.</p>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3 class="group-title">Working Papers</h3>
-
-    <div class="paper">
-      <p class="paper-title">Do Prescription Drug Monitoring Program Mandates Reduce Opioid Drug Purchasing by Veterinarians and Drug Overdose Deaths?</p>
-      <p class="paper-authors"><b>Yoon S</b>, Phillips A, Steuart S, Boudreaux M.</p>
-    </div>
-
-    <div class="paper">
-      <p class="paper-title">Associations Between Pharmaceutical Company Lobbying and Physicians' Schedule II Drug Purchasing Behavior</p>
-      <p class="paper-authors"><b>Yoon S</b>, Boudreaux M, Phillips A.</p>
-    </div>
-
-    <div class="paper">
-      <p class="paper-title">Recent Anomalies in HMS Smoke Plume Detection and Implications for Public Health</p>
-      <p class="paper-authors">Boudreaux M, <b>Yoon S</b>, Ellicott E.</p>
-    </div>
-
-    <div class="paper">
-      <p class="paper-title">Evaluating the Impact of Medicaid 1115 Waivers in TAF Data</p>
-      <p class="paper-authors">Steuart S, Cliffe A, Peterson L, <b>Yoon S</b>, et al.</p>
-    </div>
-
-    <div class="paper">
-      <p class="paper-title">Variation in Services and Medications Authorized by 1115 Medicaid SUD IMD Waivers</p>
-      <p class="paper-authors">Cliffe A, Steuart S, Peterson L, <b>Yoon S</b>, et al.</p>
-    </div>
-
-    <div class="paper">
-      <p class="paper-title">Associations Between Alcohol Use and Heart Failure Self-Care Behaviors Among Older Adults</p>
-      <p class="paper-authors">Vandenbroeck A, <b>Yoon S</b>, Chen J, et al.</p>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3 class="group-title">Other Publications</h3>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Hoosiers By the Numbers · 2020</span></div>
-      <p class="paper-title">Occupation Assignment Engine</p>
-      <p class="paper-authors"><b>Yoon S</b>, Zheng P, Rogers C.</p>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>InContext — Indiana Business Research Center · 2020</span></div>
-      <p class="paper-title">Indiana's Most Satisfying Occupations: Exploring Glassdoor Data for Insight</p>
-      <p class="paper-authors"><b>Yoon S</b>.</p>
-    </div>
-
-    <div class="paper">
-      <div class="paper-meta"><span>Indiana Business Review · 2019</span></div>
-      <p class="paper-title">Indiana's Outlook for 2020</p>
-      <p class="paper-authors">Brewer RM, <b>Yoon S</b>.</p>
-    </div>
-  </div>
+  <h3>Other Publications</h3>
+  <ol class="cites">
+    <li><b>Yoon S</b>, Zheng P, Rogers C. Occupation Assignment Engine. <i>Hoosiers by the Numbers</i>, Indiana Business Research Center. 2020.</li>
+    <li><b>Yoon S</b>. Indiana’s most satisfying occupations: Exploring Glassdoor data for insight. <i>InContext</i>, Indiana Business Research Center. 2020.</li>
+    <li>Brewer RM, <b>Yoon S</b>. Indiana’s outlook for 2020. <i>Indiana Business Review</i>. 2019;94(4).</li>
+  </ol>
 </section>
 
-<!-- PRESENTATIONS -->
-<section id="presentations" class="panel" role="tabpanel">
-  <h2 class="panel-title">Presentations</h2>
-  <div class="group">
-    <div class="item">
-      <span class="year">Nov 2026</span>
-      <div><p class="role">Do PDMP Mandates Reduce Opioid Drug Purchasing by Veterinarians and Drug Overdose Deaths?</p><p class="where">Association for Public Policy Analysis &amp; Management</p><p class="note">Poster · Boston, MA</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Oct 2026</span>
-      <div><p class="role">Do PDMP Mandates Reduce Opioid Drug Purchasing by Veterinarians and Drug Overdose Deaths?</p><p class="where">Addiction Health Services Research</p><p class="note">Poster · Salt Lake City, UT</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Apr 2026</span>
-      <div><p class="role">The Effect of Pharmaceutical Industry Payments on Physicians' Drug Purchasing Behavior</p><p class="where">Public Health Research Day, University of Maryland</p><p class="note">Poster · College Park, MD</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Nov 2025</span>
-      <div><p class="role">Associations Between Pharmaceutical Company Lobbying and Physicians' Schedule II Drug Purchasing Behavior</p><p class="where">Association for Public Policy Analysis &amp; Management</p><p class="note">Poster · Seattle, WA</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Oct 2024</span>
-      <div><p class="role">Do Payment Methods Incentivize Screening for Unhealthy Alcohol Use in Ambulatory Care Settings? Evidence from the National Ambulatory Medical Care Survey</p><p class="where">Addiction Health Services Research</p><p class="note">Oral presentation (with Phillips A) · San Francisco, CA</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Apr 2024</span>
-      <div><p class="role">Do Payment Methods Incentivize Screening for Unhealthy Alcohol Use in Ambulatory Care Settings? Evidence from the National Ambulatory Medical Care Survey</p><p class="where">American Society of Addiction Medicine Annual Conference</p><p class="note">Poster (with Phillips A) · Dallas, TX</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2019</span>
-      <div><p class="role">Indiana Business Outlook Panel</p><p class="where">Indiana University–Purdue University Columbus</p><p class="note">Invited talk · Columbus, IN</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2019</span>
-      <div><p class="role">Migration of Ohio College Graduates</p><p class="where">Administrative Data Research Facility — Coleridge Initiative</p><p class="note">Oral presentation · Columbus, OH</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2019</span>
-      <div><p class="role">Indiana State Longitudinal Data System</p><p class="where">Best Practices Conference — Workforce Data Quality Initiative</p><p class="note">Oral presentation · Arlington, VA</p></div>
-    </div>
-  </div>
+<section id="presentations">
+  <h2>Presentations</h2>
+  <ul class="rows">
+    <li><div>Do PDMP mandates reduce opioid drug purchasing by veterinarians and drug overdose deaths? <span class="sub">Poster, Association for Public Policy Analysis &amp; Management (APPAM), Boston, MA.</span></div><span class="date">Nov 2026</span></li>
+    <li><div>Do PDMP mandates reduce opioid drug purchasing by veterinarians and drug overdose deaths? <span class="sub">Poster, Addiction Health Services Research Conference, Salt Lake City, UT.</span></div><span class="date">Oct 2026</span></li>
+    <li><div>The effect of pharmaceutical industry payments on physicians’ drug purchasing behavior. <span class="sub">Poster, Public Health Research Day, University of Maryland, College Park, MD.</span></div><span class="date">Apr 2026</span></li>
+    <li><div>Associations between pharmaceutical company lobbying and physicians’ Schedule II drug purchasing behavior. <span class="sub">Poster, APPAM, Seattle, WA.</span></div><span class="date">Nov 2025</span></li>
+    <li><div>Do payment methods incentivize screening for unhealthy alcohol use in ambulatory care settings? (with A. Phillips) <span class="sub">Oral presentation, Addiction Health Services Research Conference, San Francisco, CA.</span></div><span class="date">Oct 2024</span></li>
+    <li><div>Do payment methods incentivize screening for unhealthy alcohol use in ambulatory care settings? (with A. Phillips) <span class="sub">Poster, American Society of Addiction Medicine Annual Conference, Dallas, TX.</span></div><span class="date">Apr 2024</span></li>
+    <li><div>Indiana business outlook panel. <span class="sub">Invited talk, Indiana University–Purdue University Columbus, Columbus, IN.</span></div><span class="date">2019</span></li>
+    <li><div>Migration of Ohio college graduates. <span class="sub">Oral presentation, Administrative Data Research Facility, Coleridge Initiative, Columbus, OH.</span></div><span class="date">2019</span></li>
+    <li><div>Indiana State Longitudinal Data System. <span class="sub">Oral presentation, Best Practices Conference, Workforce Data Quality Initiative, Arlington, VA.</span></div><span class="date">2019</span></li>
+  </ul>
 </section>
 
-<!-- TEACHING -->
-<section id="teaching" class="panel" role="tabpanel">
-  <h2 class="panel-title">Teaching</h2>
-  <div class="group">
-    <h3 class="group-title">University of Maryland, School of Public Health</h3>
-    <div class="item">
-      <span class="year">Spring 2027</span>
-      <div><p class="role">HLSA 721: Using Demographic Data for Health Policy Analysis</p><p class="where">Lecturer</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Spring 2025</span>
-      <div><p class="role">HLSA 721: Using Demographic Data for Health Policy Analysis</p><p class="where">Teaching Assistant</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Summer 2024</span>
-      <div><p class="role">HLSA 300: Introduction to Health Policy and Services</p><p class="where">Instructor of Record</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Fall 2023</span>
-      <div><p class="role">HLSA 710: Healthcare Management Foundations and Principles</p><p class="where">Teaching Assistant</p></div>
-    </div>
-    <div class="item">
-      <span class="year">Fall 2022</span>
-      <div><p class="role">HLSA 601: Introduction to Health Systems</p><p class="where">Teaching Assistant</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2021–2022, 2024</span>
-      <div><p class="role">HLSA 300: Introduction to Health Policy and Services</p><p class="where">Teaching Assistant</p></div>
-    </div>
-  </div>
-  <div class="group">
-    <h3 class="group-title">Community</h3>
-    <div class="item">
-      <span class="year">2023 – 2026</span>
-      <div><p class="role">Math Tutor, Grades 4–6</p><p class="where">Northstar at Harriet Tubman Elementary School</p></div>
-    </div>
-  </div>
+<section id="teaching">
+  <h2>Teaching</h2>
+  <h3>University of Maryland, School of Public Health</h3>
+  <ul class="rows">
+    <li><div>Lecturer, HLSA 721: Using Demographic Data for Health Policy Analysis</div><span class="date">Spring 2027</span></li>
+    <li><div>Teaching Assistant, HLSA 721: Using Demographic Data for Health Policy Analysis</div><span class="date">Spring 2025</span></li>
+    <li><div>Instructor of Record, HLSA 300: Introduction to Health Policy and Services</div><span class="date">Summer 2024</span></li>
+    <li><div>Teaching Assistant, HLSA 710: Healthcare Management Foundations and Principles</div><span class="date">Fall 2023</span></li>
+    <li><div>Teaching Assistant, HLSA 601: Introduction to Health Systems</div><span class="date">Fall 2022</span></li>
+    <li><div>Teaching Assistant, HLSA 300: Introduction to Health Policy and Services</div><span class="date">2021–2022, 2024</span></li>
+  </ul>
+  <h3>Community</h3>
+  <ul class="rows">
+    <li><div>Math Tutor, Grades 4–6 <span class="sub">Northstar at Harriet Tubman Elementary School</span></div><span class="date">2023–2026</span></li>
+  </ul>
 </section>
 
-<!-- CV -->
-<section id="cv" class="panel" role="tabpanel">
-  <h2 class="panel-title">Curriculum Vitae</h2>
+<section id="cv">
+  <h2>Curriculum Vitae</h2>
+  <p style="margin-bottom:24px">The full CV is available as a <a href="assets/SunJung_Yoon_CV.pdf" target="_blank" rel="noopener">PDF</a> (updated December 2026).</p>
 
-  <div class="cv-download">
-    <p>Full curriculum vitae (PDF, updated December 2026)</p>
-    <a href="assets/SunJung_Yoon_CV.pdf" class="btn btn-primary" target="_blank" rel="noopener">Download CV</a>
-  </div>
+  <h3>Education</h3>
+  <ul class="rows">
+    <li><div>Ph.D., Health Services Research <span class="sub">University of Maryland, College Park</span></div><span class="date">Expected May 2027</span></li>
+    <li><div>M.S., Economics <span class="sub">Georgetown University</span></div><span class="date">2018</span></li>
+    <li><div>B.S.B.A., Finance; Minor in Mathematics <span class="sub">University of Richmond</span></div><span class="date">2015</span></li>
+  </ul>
 
-  <div class="group">
-    <h3 class="group-title">Education</h3>
-    <div class="item">
-      <span class="year">Expected May 2027</span>
-      <div><p class="role">Ph.D. in Health Services Research</p><p class="where">University of Maryland, College Park</p><p class="note">Department of Health Policy &amp; Management</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2016 – 2018</span>
-      <div><p class="role">M.S. in Economics</p><p class="where">Georgetown University</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2011 – 2015</span>
-      <div><p class="role">B.S.B.A. in Finance, Minor in Mathematics</p><p class="where">University of Richmond</p></div>
-    </div>
-  </div>
+  <h3>Research and Professional Experience</h3>
+  <ul class="rows">
+    <li><div>Research Assistant to Prof. Shelby Steuart <span class="sub">JCOIN Methodology &amp; Advanced Analytics Resource Center (MAARC), NIDA U2C DA050098, University of Maryland</span></div><span class="date">2026–Present</span></li>
+    <li><div>Research Assistant to Prof. Michel Boudreaux <span class="sub">University of Maryland, School of Public Health</span></div><span class="date">2024–Present</span></li>
+    <li><div>Research Assistant to Prof. Aryn Phillips <span class="sub">University of Maryland, School of Public Health</span></div><span class="date">2023–2025</span></li>
+    <li><div>Research Assistant to Prof. Jie Chen <span class="sub">University of Maryland, School of Public Health</span></div><span class="date">2022–2023</span></li>
+    <li><div>Research Assistant to Prof. Neil Sehgal <span class="sub">University of Maryland, School of Public Health</span></div><span class="date">2021–2022</span></li>
+    <li><div>Economic Research Analyst <span class="sub">Indiana Business Research Center, Indiana University</span></div><span class="date">2018–2021</span></li>
+    <li><div>Research Assistant to Prof. Kosali Simon <span class="sub">O’Neill School of Public and Environmental Affairs, Indiana University</span></div><span class="date">2018–2019</span></li>
+    <li><div>Research Assistant to Prof. Daniel L. Chen <span class="sub">Toulouse School of Economics (remote)</span></div><span class="date">2018–2019</span></li>
+    <li><div>Statistical Programmer to Dr. Justin Arnold <span class="sub">George Washington University</span></div><span class="date">2017–2019</span></li>
+    <li><div>Analyst to Dr. James Langenfeld <span class="sub">Navigant Economics (full-time 2015–2016; part-time 2016–2018)</span></div><span class="date">2015–2018</span></li>
+  </ul>
 
-  <div class="group">
-    <h3 class="group-title">Research &amp; Professional Experience</h3>
-    <div class="item">
-      <span class="year">2026 – Present</span>
-      <div><p class="role">Research Assistant to Prof. Shelby Steuart</p><p class="where">JCOIN Methodology &amp; Advanced Analytics Resource Center (MAARC)</p><p class="note">NIDA U2C DA050098 · University of Maryland, School of Public Health</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2024 – Present</span>
-      <div><p class="role">Research Assistant to Prof. Michel Boudreaux</p><p class="where">University of Maryland, School of Public Health</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2023 – 2025</span>
-      <div><p class="role">Research Assistant to Prof. Aryn Phillips</p><p class="where">University of Maryland, School of Public Health</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2022 – 2023</span>
-      <div><p class="role">Research Assistant to Prof. Jie Chen</p><p class="where">University of Maryland, School of Public Health</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2021 – 2022</span>
-      <div><p class="role">Research Assistant to Prof. Neil Sehgal</p><p class="where">University of Maryland, School of Public Health</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2018 – 2021</span>
-      <div><p class="role">Economic Research Analyst</p><p class="where">Indiana University — Indiana Business Research Center</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2018 – 2019</span>
-      <div><p class="role">Research Assistant to Prof. Kosali Simon</p><p class="where">O'Neill School of Public and Environmental Affairs, Indiana University</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2018 – 2019</span>
-      <div><p class="role">Research Assistant to Prof. Daniel L. Chen</p><p class="where">Toulouse School of Economics (remote)</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2017 – 2019</span>
-      <div><p class="role">Statistical Programmer to Dr. Justin Arnold</p><p class="where">George Washington University</p></div>
-    </div>
-    <div class="item">
-      <span class="year">2015 – 2018</span>
-      <div><p class="role">Analyst to Dr. James Langenfeld</p><p class="where">Navigant Economics</p><p class="note">Full-time 2015–2016; part-time 2016–2018</p></div>
-    </div>
-  </div>
+  <h3>Honors and Awards</h3>
+  <ul class="rows">
+    <li><div>Delta Omega Honor Society in Public Health</div><span class="date">2026</span></li>
+    <li><div>KAPS-APPAM Student Paper Award, 3rd Place</div><span class="date">2026</span></li>
+    <li><div>Mentored Pilot Paper Program, Brandeis–Harvard SPIRE Center</div><span class="date">2026</span></li>
+    <li><div>Kaiser Permanente Endowed Graduate Scholarship</div><span class="date">2025</span></li>
+    <li><div>Summer Program Scholarship, University of Maryland</div><span class="date">2024, 2025</span></li>
+    <li><div>Professional Development Scholarship, University of Maryland</div><span class="date">2024</span></li>
+    <li><div>Outstanding Service Award, University of Maryland</div><span class="date">2024</span></li>
+  </ul>
 
-  <div class="group">
-    <h3 class="group-title">Honors &amp; Awards</h3>
-    <div class="item"><span class="year">2026</span><div><p class="role">Delta Omega Honor Society in Public Health</p></div></div>
-    <div class="item"><span class="year">2026</span><div><p class="role">KAPS-APPAM Student Paper Award, 3rd Place</p></div></div>
-    <div class="item"><span class="year">2026</span><div><p class="role">Mentored Pilot Paper Program</p><p class="where">Brandeis–Harvard SPIRE Center</p></div></div>
-    <div class="item"><span class="year">2025</span><div><p class="role">Kaiser Permanente Endowed Graduate Scholarship</p></div></div>
-    <div class="item"><span class="year">2024, 2025</span><div><p class="role">Summer Program Scholarship</p><p class="where">University of Maryland</p></div></div>
-    <div class="item"><span class="year">2024</span><div><p class="role">Professional Development Scholarship</p><p class="where">University of Maryland</p></div></div>
-    <div class="item"><span class="year">2024</span><div><p class="role">Outstanding Service Award</p><p class="where">University of Maryland</p></div></div>
-  </div>
+  <h3>Service</h3>
+  <ul class="rows">
+    <li><div>Social Media Manager, UMD Health Services Research Instagram (@umdhsr)</div><span class="date">2024–Present</span></li>
+    <li><div>Mentee, Addiction Health Services Research Mentor-Mentee Program</div><span class="date">2024–Present</span></li>
+    <li><div>Mentee, APPAM Speed Mentoring</div><span class="date">2025</span></li>
+  </ul>
 
-  <div class="group">
-    <h3 class="group-title">Service</h3>
-    <div class="item"><span class="year">2024 – Present</span><div><p class="role">Social Media Manager — @umdhsr</p><p class="where">UMD Health Services Research Instagram</p></div></div>
-    <div class="item"><span class="year">2024 – Present</span><div><p class="role">Mentee, Mentor-Mentee Program</p><p class="where">Addiction Health Services Research</p></div></div>
-    <div class="item"><span class="year">2025</span><div><p class="role">Mentee, Speed Mentoring</p><p class="where">Association for Public Policy Analysis &amp; Management</p></div></div>
-  </div>
+  <h3>Professional Memberships</h3>
+  <p>AcademyHealth; Addiction Health Services Research; Association for Public Policy Analysis &amp; Management</p>
 
-  <div class="group">
-    <h3 class="group-title">Professional Memberships</h3>
-    <ul class="plain-list">
-      <li>AcademyHealth</li>
-      <li>Addiction Health Services Research</li>
-      <li>Association for Public Policy Analysis &amp; Management</li>
-    </ul>
-  </div>
-
-  <div class="group">
-    <h3 class="group-title">Skills</h3>
-    <div class="item"><span class="year">Software</span><div><p>R (advanced), Stata (intermediate), Python, SQL</p></div></div>
-    <div class="item"><span class="year">Languages</span><div><p>English, Korean (native)</p></div></div>
-  </div>
+  <h3>Skills</h3>
+  <p>Software: R (advanced), Stata (intermediate), Python, SQL<br>Languages: English, Korean (native)</p>
 </section>
 
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <p>© 2026 SunJung Yoon</p>
-    <p><a href="mailto:sy527@umd.edu">sy527@umd.edu</a></p>
-  </div>
+  <p>© 2026 SunJung Yoon · <a href="mailto:sy527@umd.edu">sy527@umd.edu</a></p>
 </footer>
 
-<script>
-  const panels = [...document.querySelectorAll(".panel")];
-  const tabs = [...document.querySelectorAll(".tabs a")];
-  const ids = panels.map(p => p.id);
-
-  function show(id, scroll) {
-    if (!ids.includes(id)) id = "about";
-    panels.forEach(p => { p.hidden = p.id !== id; });
-    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"));
-    if (scroll) window.scrollTo({ top: 0 });
-  }
-
-  document.addEventListener("click", e => {
-    const link = e.target.closest("[data-tab]");
-    if (!link) return;
-    e.preventDefault();
-    history.pushState(null, "", "#" + link.dataset.tab);
-    show(link.dataset.tab, true);
-  });
-  window.addEventListener("popstate", () => show(location.hash.slice(1), true));
-  show(location.hash.slice(1), false);
-  window.addEventListener("load", () => window.scrollTo({ top: 0 }));
-</script>
 </body>
 </html>
